@@ -202,6 +202,29 @@ p {
     line-height: 1.8;
 }
 
+.definicion {
+    margin-top: 22px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+}
+
+.definicion h2 {
+    text-align: left;
+}
+
+.formula {
+    padding: 10px 14px;
+    overflow-wrap: anywhere;
+    color: var(--text);
+    background: rgba(5, 7, 12, 0.55);
+    border-left: 2px solid var(--cyan);
+}
+
+.fuente {
+    margin-top: 24px;
+    font-size: 12px;
+}
+
 
 /* =========================================================
    IMÁGENES

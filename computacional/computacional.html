@@ -1,21 +1,84 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>computacional</title>
+	<title>Lógica de primer orden</title>
 	<link rel="stylesheet" href="estilos.css">
 </head>
 <body>
-	<section>
-		<article></article>
-		<article></article>
-	</section>
-	<section>
-		<article></article>
-		<article class="categoria">
-			<canvas id="canvas"></canvas>
-			<script></script>
+	<section class="clasesRedes">
+		<article class="redesredes">
+			<h1>Lógica de primer orden</h1>
+			<p class="textosPrincipales">Estas son las bases de toda la matemática que existe, sus bases fundamentales nos llevan por una dirección alternativa a la matemática convencional, al kernel mismo de lo que se puede demostrar o no demostrar, a la inspección del lenguaje mismo desde una perspectiva exterior.</p>
+
+			<section class="definicion">
+				<h2>Definición 5.1 (Términos)</h2>
+				<p>Los términos nombran objetos del universo de discurso. Se construyen a partir de variables, constantes y funciones aplicadas a otros términos:</p>
+				<p class="formula">t ::= x | c | f(t₁, …, tₙ)</p>
+				<p>Aquí, <em>x</em> es una variable, <em>c</em> una constante y <em>f</em> una función.</p>
+			</section>
+
+			<section class="definicion">
+				<h2>Definición 5.2 (Sintaxis)</h2>
+				<p>Las fórmulas bien formadas se construyen con predicados aplicados a términos, conectivos lógicos y cuantificadores:</p>
+				<p class="formula">φ ::= P(t₁, …, tₙ) | ¬φ | (φ ∧ φ) | (φ ∨ φ) | (φ → φ) | ∀xφ | ∃xφ</p>
+			</section>
+
+			<section class="definicion">
+				<h2>Definición 5.3 (Interpretación)</h2>
+				<p>Una interpretación V sobre un dominio D asigna a cada constante un elemento de D, a cada predicado de aridad n una relación contenida en Dⁿ y a cada función de aridad n un mapeo de Dⁿ a D.</p>
+			</section>
+
+			<section class="definicion">
+				<h2>Definición 5.4 (Variable libre y acotada)</h2>
+				<p>Una aparición de x es acotada cuando está dentro del alcance de ∀x o ∃x. Si ningún cuantificador correspondiente la alcanza, es libre. El alcance de un cuantificador es la fórmula a la que se aplica.</p>
+			</section>
+
+			<section class="definicion">
+				<h2>Definición 5.5 (Asignación de términos)</h2>
+				<p>Dada una interpretación V y una asignación de variables U, la asignación de términos T<sub>V,U</sub> lleva términos a objetos del dominio de la siguiente manera:</p>
+				<ol>
+					<li>Si c es una constante, T<sub>V,U</sub>(c) = V(c).</li>
+					<li>Si x es una variable, T<sub>V,U</sub>(x) = U(x).</li>
+					<li>Si el término es f(t₁, …, tₙ), se evalúan primero sus argumentos y luego se aplica la interpretación de f: T<sub>V,U</sub>(f(t₁, …, tₙ)) = V(f)(T<sub>V,U</sub>(t₁), …, T<sub>V,U</sub>(tₙ)).</li>
+				</ol>
+			</section>
+
+			<section class="definicion">
+				<h2>Definición 5.6 (Satisfacción)</h2>
+				<p>Dada una interpretación V, un dominio D y una asignación de términos T<sub>V,U</sub>, la satisfacción se define por estos ocho casos:</p>
+				<ol>
+					<li>La igualdad t₁ = t₂ se satisface si T<sub>V,U</sub>(t₁) = T<sub>V,U</sub>(t₂).</li>
+					<li>El átomo P(t₁, …, tₙ) se satisface si (T<sub>V,U</sub>(t₁), …, T<sub>V,U</sub>(tₙ)) pertenece a V(P).</li>
+					<li>¬φ se satisface si φ no se satisface.</li>
+					<li>φ ∧ ψ se satisface si se satisfacen φ y ψ.</li>
+					<li>φ ∨ ψ se satisface si se satisface φ o se satisface ψ.</li>
+					<li>φ → ψ se satisface si φ no se satisface o ψ sí se satisface.</li>
+					<li>∀xφ se satisface si φ se satisface para cada valor d ∈ D asignado a x, manteniendo iguales las asignaciones de las demás variables.</li>
+					<li>∃xφ se satisface si φ se satisface para algún valor d ∈ D asignado a x, manteniendo iguales las asignaciones de las demás variables.</li>
+				</ol>
+			</section>
+
+			<section class="definicion">
+				<h2>Modus ponens (→E)</h2>
+				<p>De φ y φ → ψ se concluye ψ.</p>
+				<p class="formula">φ, φ → ψ ⊢ ψ</p>
+			</section>
+
+			<section class="definicion">
+				<h2>Eliminación de cuantificador universal (∀E)</h2>
+				<p>De ∀xφ(x) se concluye φ(t), sustituyendo x por un término t que pueda usarse sin capturar variables libres.</p>
+				<p class="formula">∀xφ(x) ⊢ φ(t)</p>
+			</section>
+
+			<section class="definicion">
+				<h2>Introducción de conjunción (∧I)</h2>
+				<p>Si se han establecido φ y ψ, se puede concluir su conjunción.</p>
+				<p class="formula">φ, ψ ⊢ φ ∧ ψ</p>
+			</section>
+
+			<p class="fuente">Referencia: <a href="https://www.uv.mx/personal/aguerra/files/2019/03/rc-notas-05.pdf" target="_blank" rel="noopener noreferrer">Notas de lógica de primer orden, sección 5</a>.</p>
 		</article>
 	</section>
 </body>
